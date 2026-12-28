@@ -63,3 +63,11 @@ function stage(scene) {
 }
 
 if (!still.matches) stages.push(...SCENES.map(stage));
+
+const copy = document.querySelector(".copy");
+copy.hidden = !navigator.clipboard;
+copy.addEventListener("click", async () => {
+  const text = [...document.querySelectorAll(".shell .ln")].map((l) => l.textContent.replace(/\s+#.*/, "")).join("\n");
+  copy.textContent = await navigator.clipboard.writeText(text).then(() => "Copied", () => "Select the text to copy it");
+  setTimeout(() => { copy.textContent = "Copy the commands"; }, 2000);
+});
