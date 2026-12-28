@@ -61,6 +61,8 @@ If the answer to 3 is yes, rolling back the update only buys time. The next big 
 | `test.sh` | Checks both runs from their recordings. |
 | `recordings/` | One JSON line per sample: free space, pressure, and the state of every pod. |
 
+The `site/` folder is a web page that shows the same story in 3D, next to the lines of code that cause it. `node site/build.mjs` builds it into `site/dist`, and `node site/serve.mjs` serves it on http://localhost:4198.
+
 More detail on the choices is in [NOTES.md](NOTES.md).
 
 ## Safety

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>outage-lab: a Kubernetes outage you can run at home</title>
+<meta name="description" content="One changed line fills a disk, and Kubernetes evicts an app nobody touched. Watch it happen, read the code that causes it, and run it on your laptop.">
+<meta name="theme-color" content="#f2b53a">
+<meta property="og:title" content="outage-lab: a Kubernetes outage you can run at home">
+<meta property="og:description" content="One changed line fills a disk, and Kubernetes evicts an app nobody touched.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#run">Skip the film</a>
+<header class="bar"><a href="#top">outage-lab</a><nav aria-label="Page"><a href="#run">Run it</a><a href="#code">Code</a><a href="{{repo}}">GitHub</a></nav></header>
+<main id="top">
+<section class="scene" id="rack"><div class="view">{{hero}}<div class="words"><h1>One line evicted an app nobody touched</h1><p>outage-lab is a real kind of Kubernetes outage that you can run on your laptop. Scroll down to see it happen, with the code that causes it.</p><p><a class="button" href="#run">Run it yourself</a></p></div></div></section>
+{{film}}
+
+<section class="runs">
+<div><h2>Same update, two disks</h2><p>Both lines are recorded from the lab, not drawn by hand. With a shared disk, free space drops to {{low}}% and {{evicted}} pods are evicted. With separate disks it never goes below {{kept}}%.</p></div>
+<figure><div class="chart" role="img" aria-label="Free disk space over time. Shared disk: from {{start}}% down to {{low}}%, with {{evicted}} evictions. Separate disks: never below {{kept}}%, no eviction.">{{chart}}</div><figcaption><span>0 s</span><span>Free space on the image disk</span><span>4 min</span></figcaption></figure>
+</section>
+
+<section class="run" id="run">
+<div><h2>Run it yourself</h2><p>You need Docker with about 15 GB free, kind, kubectl and jq. The lab creates its own cluster and never touches yours.</p></div>
+<div class="shell"><pre tabindex="0" aria-label="Commands"><code><span class="ln">git clone {{repo}}</span><span class="ln">cd outage-lab</span><span class="ln">./lab.sh up        <em># three nodes, about a minute</em></span><span class="ln">./lab.sh release   <em># the outage, about four minutes</em></span><span class="ln">./lab.sh fix       <em># storage gets its own disk</em></span><span class="ln">./lab.sh release   <em># the same update, nothing breaks</em></span><span class="ln">./lab.sh down      <em># delete everything</em></span></code></pre><button type="button" class="copy" hidden>Copy the commands</button></div>
+</section>
+
+<section class="files" id="code">
+<div><h2>Read the code</h2><p>Seven short files. Open one to see what it does and every line of it.</p></div>
+<div>{{sources}}</div>
+</section>
+
+<section class="signs">
+<h2>Is it happening to you?</h2>
+<ol><li><strong>Many pods are evicted at once</strong>, from apps that share nothing but the node.</li><li><strong>The node mentions DiskPressure.</strong> Look with <code>kubectl describe node</code>, including recent events.</li><li><strong>One disk does both jobs.</strong> On the node, <code>df -h</code> shows images and storage on the same filesystem.</li></ol>
+<p>If the third one is true, undoing the update only buys time. The next big image will do the same.</p>
+</section>
+</main>
+<footer><p>Built by <a href="https://www.mabsoute.com/en">Yassine Mabsoute</a></p><p><a href="{{repo}}">Code on GitHub</a></p></footer>
+</body>
+</html>

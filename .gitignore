@@ -1,2 +1,4 @@
 .kubeconfig
 .DS_Store
+site/dist
+site/3d/.cache
