@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: storage
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storage
+  namespace: storage
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: storage
+  template:
+    metadata:
+      labels:
+        app: storage
+    spec:
+      priorityClassName: system-node-critical
+      nodeSelector:
+        lab/disk: small
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: storage
+          image: python:3.13-alpine
+          command: [sh, -c]
+          args:
+            - |
+              [ -f /data/volume.img ] || fallocate -l 3600M /data/volume.img
+              exec python -m http.server 8080
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 1
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          hostPath:
+            path: /var/lib/storage
