@@ -2,3 +2,5 @@
 .DS_Store
 site/dist
 site/3d/.cache
+.vercel
+.env*

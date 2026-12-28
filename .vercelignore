@@ -1,0 +1,6 @@
+.kubeconfig
+.git
+.github
+.vercel
+site/dist
+site/3d

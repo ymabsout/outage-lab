@@ -18,4 +18,5 @@
   2. `node 3d/film.mjs 3d/.cache/final/l films/l 23`, then `s`. It needs `ffmpeg`, or its path in `FFMPEG`.
 - **Each scene loops** from the moment it reaches the middle of the screen, with a short rest on its last picture, and starts again when you come back to it. Its film starts to load one screen earlier and plays once it is complete, so it never stalls. Scrolling well past it cancels an unfinished download. The Pause button stops them all.
 - **Without motion or without JavaScript**, or if a film cannot play, each scene shows its last picture.
+- **Hosting:** Vercel, with the settings in `vercel.json`.
 - **Fonts:** Hanken Grotesk and JetBrains Mono, SIL Open Font License, included in `site/fonts`.

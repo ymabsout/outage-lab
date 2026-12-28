@@ -4,7 +4,6 @@ import { SCENES, FRAMES, find, read, rows } from "./timeline.js";
 import { scenes, files } from "./content.js";
 
 const here = import.meta.dirname, root = path.join(here, ".."), out = path.join(here, "dist");
-const REPO = "https://github.com/ymabsout/outage-lab";
 const text = (f) => readFile(path.join(root, f), "utf8");
 const safe = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -28,8 +27,7 @@ async function snippet({ file, parts, mark = [] }) {
   });
   const lost = mark.find((m) => !used.has(m));
   if (lost) throw new Error(`${file}: marked text not shown: ${lost}`);
-  const line = quote(source, file, ...parts[0]).first;
-  return `<figure class="code"><figcaption><a href="${REPO}/blob/main/${file}#L${line}">${file}</a></figcaption><pre tabindex="0" aria-label="Code from ${file}"><code>${blocks.join('<span class="gap">&#8942;</span>')}</code></pre></figure>`;
+  return `<figure class="code"><figcaption>${file}</figcaption><pre tabindex="0" aria-label="Code from ${file}"><code>${blocks.join('<span class="gap">&#8942;</span>')}</code></pre></figure>`;
 }
 
 const picture = (id, alt, lazy) => `<picture><source media="(max-aspect-ratio: 1/1)" srcset="films/s/${id}-last.webp" width="1080" height="1920"><img src="films/l/${id}-last.webp" alt="${alt}" width="1920" height="1080"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}></picture>`;
@@ -60,7 +58,7 @@ const low = (r) => Math.floor((100 * Math.min(...r.map((s) => s[1]))) / total);
 const facts = { low: low(shared), kept: low(separate), evicted: shared.at(-1)[3], start: Math.round((100 * shared[0][1]) / total), pressure: shared.find((r) => r[2])[0] };
 const chart = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="limit" d="M0 ${y(total * 0.15)}H${W}"/><path class="bad" d="${line(shared)}"/><path class="good" d="${line(separate)}"/></svg>${hits.map(([t, free]) => `<b class="hit" style="left:${(t / END) * 100}%;top:${(1 - free / total) * 100}%"></b>`).join("")}<span class="tag good" style="left:${(separate.at(-1)[0] / END) * 100}%;top:${(1 - separate.at(-1)[1] / total) * 100}%">Separate disks: done in ${separate.at(-1)[0]} s, 0 evictions</span><span class="tag bad" style="left:20%;top:74%">Shared disk: ${facts.evicted} evictions</span><span class="tag limit" style="left:20%;top:85%">15% free: the limit</span>`;
 
-const parts = { film, sources, chart, hero: picture("rack", "A white rack of nine servers, one of them pulled out to show its glass disk and small app modules", false), repo: REPO, frames: FRAMES, ...facts };
+const parts = { film, sources, chart, hero: picture("rack", "A white rack of nine servers, one of them pulled out to show its glass disk and small app modules", false), frames: FRAMES, ...facts };
 let page = await readFile(path.join(here, "index.html"), "utf8");
 page = page.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (parts[k] === undefined) throw new Error(`Unknown placeholder: ${k}`); return parts[k]; });
 
