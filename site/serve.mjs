@@ -8,4 +8,4 @@ http.createServer(async (q, r) => {
   const p = path.normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)), file = path.join(root, p.endsWith("/") ? `${p}index.html` : p);
   try { const body = await readFile(file), part = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range ?? ""), from = +(part?.[1] ?? 0), to = Math.min(+(part?.[2] || Infinity), body.length - 1);
     r.writeHead(part ? 206 : 200, { "content-type": types[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-cache", "accept-ranges": "bytes", ...(part && { "content-range": `bytes ${from}-${to}/${body.length}` }) }).end(body.subarray(from, to + 1)); } catch { r.writeHead(404).end("Not found"); }
-}).listen(port, () => console.log(`http://localhost:${port}`));
+}).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));
