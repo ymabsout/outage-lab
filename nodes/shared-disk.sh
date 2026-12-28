@@ -4,8 +4,8 @@ set -euo pipefail
 mountpoint -q /disks/shared && exit 0
 
 systemctl stop kubelet
-crictl ps -q | xargs -r crictl stop -t 1 >/dev/null
-crictl pods -q | xargs -r crictl stopp >/dev/null
+crictl ps -q | xargs -r crictl --timeout 30s stop -t 1 >/dev/null
+crictl pods -q | xargs -r crictl --timeout 30s stopp >/dev/null
 systemctl stop containerd
 
 mkdir -p /disks/shared /var/lib/storage
